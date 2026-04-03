@@ -9,8 +9,12 @@ find_package(catkin REQUIRED COMPONENTS
   # === Action 新增 ===
   actionlib          # Action 核心功能依赖
   actionlib_msgs     # Action 消息结构依赖
+  dynamic_reconfigure
 )
 
+generate_dynamic_reconfigure_options(
+  cfg/Tutorials.cfg
+)
 # 配置自定义消息（DIRECTORY msg 可省略，默认就是msg目录，保留也没问题）
 add_message_files(
   DIRECTORY msg
@@ -93,6 +97,17 @@ add_executable(ros_action_server src/ros_action_server.cpp)
 target_link_libraries(ros_action_server ${catkin_LIBRARIES})
 add_executable(ros_action_client src/ros_action_client.cpp)
 target_link_libraries(ros_action_client ${catkin_LIBRARIES})
+add_executable(ros_bump_node src/ros_bump.cpp)
+target_link_libraries(ros_bump_node ${catkin_LIBRARIES})
 # 可选：为其他节点添加依赖（如果用到自定义消息/服务）
 # add_dependencies(ros_publisher_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
 # add_dependencies(ros_subscriber_node ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+add_executable(ros_param src/ros_param.cpp)
+target_link_libraries(ros_param ${catkin_LIBRARIES})
+add_executable(dynamic_reconfigure_node src/dynamic_reconfigure.cpp)
+add_dependencies(dynamic_reconfigure_node ${PROJECT_NAME}_gencfg)
+target_link_libraries(dynamic_reconfigure_node ${catkin_LIBRARIES})
+add_executable(ros_dynamic_speed_node src/ros_dynamic_speed.cpp)
+add_dependencies(ros_dynamic_speed_node my_class_pkg_gencfg)
+target_link_libraries(ros_dynamic_speed_node ${catkin_LIBRARIES} ${upros_message_LIBRARIES})
+
